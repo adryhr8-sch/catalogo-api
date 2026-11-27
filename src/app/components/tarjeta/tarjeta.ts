@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import Personaje from '../../interfaces/personaje';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './tarjeta.css',
   templateUrl: './tarjeta.html',
 })
-export class Tarjeta {}
+export class Tarjeta {
+  readonly personaje = input.required<Personaje>();
+}
