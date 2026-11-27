@@ -1,1 +1,13 @@
-<p>lista works!</p>
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  <div class="personajes">
+    @for (p of personajes(); track p.id) {
+      <app-tarjeta [personaje]="p" />
+    } @empty {
+      <p>No hay resultados.</p>
+    }
+  </div>
+}
