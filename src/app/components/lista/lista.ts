@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import Personaje from '../../interfaces/personaje';
 import { Api } from '../../services/api';
 import { Tarjeta } from '../tarjeta/tarjeta';
@@ -9,7 +9,7 @@ import { Tarjeta } from '../tarjeta/tarjeta';
   styleUrl: './lista.css',
   templateUrl: './lista.html',
 })
-export class Lista implements OnInit {
+export class Lista {
   private readonly api = inject(Api);
 
   readonly personajes = signal<Personaje[]>([]);
@@ -20,26 +20,23 @@ export class Lista implements OnInit {
 
   irPagina(pasos: number): void {
     this.pagina.update((p) => p + pasos);
-    this.referscar();
   }
 
-  referscar(): void {
-    this.api.getAll(this.pagina()).subscribe({
-      next: (data) => {
-        this.cargando.set(true);
-        this.personajes.set(data.results);
-        this.paginas.set(data.info);
-      },
-      error: (err) => {
-        this.error.set(err);
-      },
-      complete: () => {
-        this.cargando.set(false);
-      },
+  constructor() {
+    effect(() => {
+      this.cargando.set(true);
+      this.api.getAll(this.pagina()).subscribe({
+        next: (data) => {
+          this.personajes.set(data.results);
+          this.paginas.set(data.info);
+        },
+        error: (err) => {
+          this.error.set(err);
+        },
+        complete: () => {
+          this.cargando.set(false);
+        },
+      });
     });
-  }
-
-  ngOnInit(): void {
-    this.referscar();
   }
 }
