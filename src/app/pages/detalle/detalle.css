@@ -1,0 +1,34 @@
+:host {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background-color: antiquewhite;
+  border: solid green 5px;
+
+  .imagen {
+    height: 100vh;
+    border: solid blue 2px;
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .detalles {
+    width: 48%;
+    font-size: 2.5em;
+    text-align: left;
+  }
+}
+
+@media (orientation: portrait) {
+  :host {
+    flex-direction: column;
+    .imagen {
+      width: 100%;
+      height: auto;
+    }
+    .detalles {
+      font-size: 1em;
+    }
+  }
+}

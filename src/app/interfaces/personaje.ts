@@ -4,4 +4,11 @@ export default interface Personaje {
   status: string;
   species: string;
   image: string;
+  gender: string;
+  origin: {
+    name: string;
+  };
+  location: {
+    name: string;
+  };
 }

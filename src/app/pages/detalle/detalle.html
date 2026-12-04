@@ -1,0 +1,22 @@
+@if (cargando()) {
+  <p>Cargando...</p>
+} @else if (error()) {
+  <p class="error">Error: {{ error() }}</p>
+}
+@if (personaje()) {
+  @let p = personaje()!;
+  <div class="imagen">
+    <img [src]="p.image" [alt]="'imagen de ' + p.name" />
+  </div>
+  <div class="detalles">
+    <button type="button" (click)="router.navigate(['/catalogo'])">Volver</button>
+    <ul>
+      <li>Nombre: {{ p.name }}</li>
+      <li>Especie: {{ p.species }}</li>
+      <li>Estado: {{ p.status }}</li>
+      <li>Género: {{ p.gender }}</li>
+      <li>Origen: {{ p.origin.name }}</li>
+      <li>Ubicación: {{ p.location.name }}</li>
+    </ul>
+  </div>
+}

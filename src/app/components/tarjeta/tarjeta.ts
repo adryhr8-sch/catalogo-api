@@ -1,8 +1,9 @@
 import { Component, input } from '@angular/core';
 import Personaje from '../../interfaces/personaje';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-tarjeta',
   styleUrl: './tarjeta.css',
   templateUrl: './tarjeta.html',
