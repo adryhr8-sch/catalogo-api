@@ -3,9 +3,10 @@ import Personaje from '../../interfaces/personaje';
 import { Api } from '../../services/api';
 import { Tarjeta } from '../tarjeta/tarjeta';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
 @Component({
-  imports: [Tarjeta, RouterLink],
+  imports: [CommonModule, Tarjeta, RouterLink],
   selector: 'app-lista',
   styleUrl: './lista.css',
   templateUrl: './lista.html',
