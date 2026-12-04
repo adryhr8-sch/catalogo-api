@@ -6,19 +6,35 @@
   @let pgs = paginas();
 
   <ng-template #navBotones>
-    <div class="botones">
-      <button type="button" (click)="irPagina(-1)" [disabled]="!pgs?.prev">Anterior</button>
-      <button type="button" (click)="irPagina(1)" [disabled]="!pgs?.next">Siguiente</button>
+    <div class="botones mt-2 mb-2">
+      <button
+        type="button"
+        class="btn btn-secondary w-25"
+        (click)="irPagina(-1)"
+        [disabled]="!pgs?.prev"
+      >
+        Anterior
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary w-25"
+        (click)="irPagina(1)"
+        [disabled]="!pgs?.next"
+      >
+        Siguiente
+      </button>
     </div>
   </ng-template>
 
   <ng-container *ngTemplateOutlet="navBotones" />
-  <div class="personajes">
-    @for (p of personajes(); track p.id) {
-      <app-tarjeta [personaje]="p" [routerLink]="['/catalogo', p.id]" />
-    } @empty {
-      <p>No hay resultados.</p>
-    }
+  <div class="row g-3">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      @for (p of personajes(); track p.id) {
+        <app-tarjeta [personaje]="p" [routerLink]="['/catalogo', p.id]" class="card" />
+      } @empty {
+        <p>No hay resultados.</p>
+      }
+    </div>
   </div>
   <ng-container *ngTemplateOutlet="navBotones" />
 }

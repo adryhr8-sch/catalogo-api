@@ -1,7 +1,7 @@
-<form [formGroup]="formulario" (ngSubmit)="onSubmit()">
-  <label for="datos">Escribe algo</label>
-  <input type="text" name="datos" id="datos" formControlName="datos" />
-  <button type="submit">Enviar</button>
+<form class="form" [formGroup]="formulario" (ngSubmit)="onSubmit()">
+  <label class="form-label" for="datos">Escribe algo</label>
+  <input class="form-control" type="text" name="datos" id="datos" formControlName="datos" />
+  <button type="submit" class="btn btn-primary">Enviar</button>
 </form>
 
 @if (datos()) {
@@ -10,4 +10,6 @@
   <p>No hay cambios</p>
 }
 
-<button type="button" (click)="cerrar()" [disabled]="!auth.isLoggedIn()">Cerrar sesión</button>
+<button type="button" class="btn btn-secondary" (click)="cerrar()" [disabled]="!auth.isLoggedIn()">
+  Cerrar sesión
+</button>

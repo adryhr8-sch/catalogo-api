@@ -1,7 +1,17 @@
 @let p = personaje();
 
-<img [src]="p.image" [alt]="'Imagen de ' + p.name" />
-<div class="info">
+<img [src]="p.image" [alt]="'Imagen de ' + p.name" class="card-img-top" />
+<div class="info card-body">
   <p>{{ p.name }}</p>
-  <p>{{ p.species }} - {{ p.status }}</p>
+  <p>
+    {{ p.species }} -
+    <span
+      class="badge rounded-pill"
+      [class.text-bg-success]="p.status === 'Alive'"
+      [class.text-bg-danger]="p.status === 'Dead'"
+      [class.text-bg-secondary]="p.status === 'unknown'"
+    >
+      {{ p.status }}
+    </span>
+  </p>
 </div>
