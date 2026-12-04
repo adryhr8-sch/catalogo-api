@@ -1,0 +1,13 @@
+<form [formGroup]="formulario" (ngSubmit)="onSubmit()">
+  <label for="datos">Escribe algo</label>
+  <input type="text" name="datos" id="datos" formControlName="datos" />
+  <button type="submit">Enviar</button>
+</form>
+
+@if (datos()) {
+  <p>Escribiste: {{ datos() }}</p>
+} @else {
+  <p>No hay cambios</p>
+}
+
+<button type="button" (click)="cerrar()" [disabled]="!auth.isLoggedIn()">Cerrar sesión</button>
