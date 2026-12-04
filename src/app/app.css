@@ -1,0 +1,13 @@
+.container {
+  > nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    > a {
+      color: blue;
+      &.activo {
+        color: purple;
+      }
+    }
+  }
+}

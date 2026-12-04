@@ -1,3 +1,8 @@
 <main class="container">
-  <app-lista />
+  <nav>
+    <a routerLink="/inicio" routerLinkActive="activo">Inicio</a>
+    <a routerLink="/catalogo" routerLinkActive="activo">Catálogo</a>
+    <a routerLink="/admin" routerLinkActive="activo">Admin</a>
+  </nav>
+  <router-outlet />
 </main>

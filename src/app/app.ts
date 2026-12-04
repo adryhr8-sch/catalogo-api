@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { Lista } from './components/lista/lista';
+import { RouterOutlet, RouterLinkWithHref, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [Lista],
+  imports: [RouterOutlet, RouterLinkWithHref, RouterLinkActive],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
