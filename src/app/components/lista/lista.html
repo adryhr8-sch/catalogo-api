@@ -9,7 +9,7 @@
   </div>
   <div class="personajes">
     @for (p of personajes(); track p.id) {
-      <app-tarjeta [personaje]="p" />
+      <app-tarjeta [personaje]="p" [routerLink]="['/catalogo', p.id]" />
     } @empty {
       <p>No hay resultados.</p>
     }

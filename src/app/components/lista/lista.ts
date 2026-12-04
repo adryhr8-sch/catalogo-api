@@ -2,10 +2,10 @@ import { Component, effect, inject, signal } from '@angular/core';
 import Personaje from '../../interfaces/personaje';
 import { Api } from '../../services/api';
 import { Tarjeta } from '../tarjeta/tarjeta';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [Tarjeta],
+  imports: [Tarjeta, RouterLink],
   selector: 'app-lista',
   styleUrl: './lista.css',
   templateUrl: './lista.html',

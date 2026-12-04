@@ -1,9 +1,7 @@
 @let p = personaje();
 
-<div class="tarjeta" [routerLink]="['/catalogo', p.id]">
-  <img [src]="p.image" [alt]="'Imagen de ' + p.name" />
-  <div class="info">
-    <p>{{ p.name }}</p>
-    <p>{{ p.species }} - {{ p.status }}</p>
-  </div>
+<img [src]="p.image" [alt]="'Imagen de ' + p.name" />
+<div class="info">
+  <p>{{ p.name }}</p>
+  <p>{{ p.species }} - {{ p.status }}</p>
 </div>
