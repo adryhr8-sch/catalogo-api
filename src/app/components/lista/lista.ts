@@ -2,6 +2,7 @@ import { Component, effect, inject, signal } from '@angular/core';
 import Personaje from '../../interfaces/personaje';
 import { Api } from '../../services/api';
 import { Tarjeta } from '../tarjeta/tarjeta';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   imports: [Tarjeta],
@@ -12,6 +13,9 @@ import { Tarjeta } from '../tarjeta/tarjeta';
 export class Lista {
   private readonly api = inject(Api);
 
+  private readonly router = inject(Router);
+  private readonly aroute = inject(ActivatedRoute);
+
   readonly personajes = signal<Personaje[]>([]);
   readonly paginas = signal<{ next: string | null; prev: string | null } | null>(null);
   readonly pagina = signal<number>(1);
@@ -19,12 +23,23 @@ export class Lista {
   readonly error = signal<string>('');
 
   irPagina(pasos: number): void {
-    this.pagina.update((p) => p + pasos);
+    this.router.navigate([], {
+      queryParams: { pagina: this.pagina() + pasos },
+      queryParamsHandling: 'merge',
+    });
   }
 
   constructor() {
     effect(() => {
       this.cargando.set(true);
+      this.aroute.queryParamMap.subscribe({
+        next: (pmap) => this.pagina.set(Number(pmap.get('pagina') || 1)),
+        error: (err) => {
+          this.error.set(err);
+          return;
+        },
+        complete: () => this.cargando.set(false),
+      });
       this.api.getAll(this.pagina()).subscribe({
         next: (data) => {
           this.personajes.set(data.results);
