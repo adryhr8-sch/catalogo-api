@@ -1,10 +1,18 @@
 .container {
-  > nav {
+  .nav-links {
     display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    > a {
+    flex-direction: column;
+    gap: 0.5rem;
+
+    @media (min-width: 992px) {
+      flex-direction: row;
+      justify-content: space-around;
+      gap: 0;
+    }
+
+    a {
       color: blue;
+
       &.activo {
         color: purple;
       }
